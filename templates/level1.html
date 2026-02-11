@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block h1 %}Level 1: Personal Captcha{% endblock %}
+
+{% block content %}
+<h2>{{ level1_prompt }}</h2>
+<p class="hint">Pick ALL correct ones 😌</p>
+
+<div id="grid" class="imgGrid"></div>
+
+<div class="row">
+  <button id="verify">Confirm 💗</button>
+  <div id="msg" class="msg"></div>
+</div>
+
+<script>
+  const choices = {{ level1_choices | tojson }};
+  const correctSet = new Set({{ level1_correct_ids | tojson }});
+  const grid = document.getElementById("grid");
+
+  let selected = new Set();
+
+  choices.sort(() => Math.random() - 0.5).forEach(c => {
+    const btn = document.createElement("button");
+    btn.className = "imgTile";
+    btn.type = "button";
+
+    btn.innerHTML = `
+      <img src="/static/${c.img}" alt="${c.label}">
+      <div class="imgLabel">${c.label}</div>
+    `;
+
+    btn.onclick = () => {
+      if (selected.has(c.id)) {
+        selected.delete(c.id);
+        btn.classList.remove("sel");
+      } else {
+        selected.add(c.id);
+        btn.classList.add("sel");
+      }
+    };
+
+    grid.appendChild(btn);
+  });
+
+  document.getElementById("verify").onclick = async () => {
+    const m = document.getElementById("msg");
+
+    // Check if sets match exactly
+    const correct =
+      selected.size === correctSet.size &&
+      [...selected].every(x => correctSet.has(x));
+
+    m.textContent = correct
+      ? "Correct 😌💗"
+      : "Not quite… pick the right 3 😏";
+
+    if (!correct) return;
+
+    const res = await fetch("/api/complete", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ level: {{ level }} })
+    });
+    const data = await res.json();
+    if (data.ok) window.location.href = data.next;
+  };
+</script>
+{% endblock %}

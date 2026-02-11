@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block h1 %}Final: The Question{% endblock %}
+
+{% block content %}
+<h2>Okay… you unlocked it (ma dih) 😳</h2>
+<div class="msg big">Will you be my Valentine? 💘</div>
+
+<div class="row">
+  <button id="yes">YESSS 💗</button>
+  <button id="no" class="secondary runaway">no 😶</button>
+</div>
+
+<div id="msg" class="msg">Choose wisely, cutie patootie.</div>
+
+<script>
+  const no = document.getElementById("no");
+  no.addEventListener("mouseenter", () => {
+    const dx = (Math.random()*240 - 120);
+    const dy = (Math.random()*120 - 60);
+    no.style.transform = `translate(${dx}px, ${dy}px)`;
+  });
+
+  document.getElementById("yes").onclick = () => {
+    document.getElementById("msg").innerHTML = `
+      🎉 YAYYYYY!!! 🎉<br>
+      I LOVE YOU POOKIEEE <3333 <br>
+      PS: Check league and remember what u are to me :3 <br>
+    `;
+    no.textContent = "still no? (lol)";
+    no.style.transform = "translate(0,0)";
+  };
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block h1 %}Level 6: Mini Quiz{% endblock %}
+
+{% block content %}
+<h2>3 questions… easy 😌</h2>
+
+<div class="msg" id="q"></div>
+<div id="a" class="choices"></div>
+<div class="msg" id="msg"></div>
+
+<script>
+  const INSIDE = "{{ inside_joke }}";
+  const q = [
+    {q:"What my favorite Manga?", a:["Bleach","One Piece","Tokyo Ghoul"], c:"Tokyo Ghoul"},
+    {q:"What is my favorite Char?:", a:["Hitsugaya", "Zoro", "Suzuya"], c: "Suzuya"},
+    {q:"What do i wanna do with you?", a:["Play league","Watch Bleach","Whatever you want"], c:"Watch Bleach"},
+  ];
+
+  let i = 0;
+  function show(){
+    document.getElementById("msg").textContent = "";
+    document.getElementById("q").innerHTML = `<b>Q${i+1}:</b> ${q[i].q}`;
+    const wrap = document.getElementById("a");
+    wrap.innerHTML = "";
+    q[i].a.sort(() => Math.random()-0.5).forEach(opt => {
+      const b = document.createElement("button");
+      b.className = "secondary choice";
+      b.textContent = opt;
+      b.onclick = async () => {
+        const ok = opt.toLowerCase() === q[i].c.toLowerCase();
+        document.getElementById("msg").textContent = ok ? "Correct 😌" : "Wrong… but cute attempt 💗";
+        setTimeout(async () => {
+          i++;
+          if (i >= q.length){
+            const res = await fetch("/api/complete", {
+              method:"POST",
+              headers:{"Content-Type":"application/json"},
+              body: JSON.stringify({level: {{ level }}})
+            });
+            const data = await res.json();
+            if (data.ok) window.location.href = data.next;
+          } else show();
+        }, 650);
+      };
+      wrap.appendChild(b);
+    });
+  }
+  show();
+</script>
+{% endblock %}

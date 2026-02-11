@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block h1 %}Level 4: Two Truths & a Lie{% endblock %}
+
+{% block content %}
+<h2>Pick the lie 👀</h2>
+<div id="opts" class="choices"></div>
+<div id="msg" class="msg"></div>
+
+<script>
+  const options = [
+    {t:"I think Sarah is the nicest friend you have", lie:true},
+    {t:"I beat you in my freetime", lie:false},
+    {t:"I like your feet", lie:false},
+  ].sort(() => Math.random() - 0.5);
+
+  const wrap = document.getElementById("opts");
+  options.forEach(o => {
+    const b = document.createElement("button");
+    b.className = "secondary choice";
+    b.textContent = o.t;
+    b.onclick = async () => {
+      const ok = o.lie === true;
+      const m = document.getElementById("msg");
+      m.textContent = ok ? "YES. You know me too well 😳" : "Nope… that one is true 😌";
+      if (!ok) return;
+
+      const res = await fetch("/api/complete", {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body: JSON.stringify({level: {{ level }}})
+      });
+      const data = await res.json();
+      if (data.ok) window.location.href = data.next;
+    };
+    wrap.appendChild(b);
+  });
+</script>
+{% endblock %}

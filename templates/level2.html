@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block h1 %}Level 2: Photo Puzzle{% endblock %}
+
+{% block content %}
+<h2>Fix the picture 🧩</h2>
+<p class="hint">Click two tiles to swap them until the image looks correct.</p>
+
+<div id="puzzle" class="photoPuzzle"></div>
+
+<div class="row">
+  <button id="check">Check</button>
+  <button class="secondary" id="shuffle">Shuffle</button>
+  <div id="msg" class="msg"></div>
+</div>
+
+<script>
+  const puzzle = document.getElementById("puzzle");
+
+  // 0..8 = the 9 pieces of the image in correct order
+  const CORRECT = [0,1,2,3,4,5,6,7,8];
+
+  // shuffled state: position -> pieceIndex
+  let state = [...CORRECT].sort(() => Math.random() - 0.5);
+
+  let first = null; // first clicked position
+
+  function pieceStyle(pieceIndex){
+    // pieceIndex tells which slice of the 3x3 image this tile shows
+    const row = Math.floor(pieceIndex / 3);
+    const col = pieceIndex % 3;
+    return {
+      backgroundImage: `url("{{ url_for('static', filename='img/puzzle.jpg') }}")`,
+      backgroundSize: "300% 300%",
+      backgroundPosition: `${col * 50}% ${row * 50}%`
+    };
+  }
+
+  function draw(){
+    puzzle.innerHTML = "";
+    state.forEach((pieceIndex, pos) => {
+      const btn = document.createElement("button");
+      btn.className = "photoTile";
+      const st = pieceStyle(pieceIndex);
+      btn.style.backgroundImage = st.backgroundImage;
+      btn.style.backgroundSize = st.backgroundSize;
+      btn.style.backgroundPosition = st.backgroundPosition;
+
+      btn.onclick = () => {
+        if (first === null){
+          first = pos;
+          btn.classList.add("sel");
+        } else {
+          // swap the two positions
+          [state[first], state[pos]] = [state[pos], state[first]];
+          first = null;
+          draw();
+        }
+      };
+
+      puzzle.appendChild(btn);
+    });
+  }
+
+  function isSolved(){
+    return state.every((v, i) => v === CORRECT[i]);
+  }
+
+  document.getElementById("shuffle").onclick = () => {
+    state = [...CORRECT].sort(() => Math.random() - 0.5);
+    first = null;
+    document.getElementById("msg").textContent = "";
+    draw();
+  };
+
+  document.getElementById("check").onclick = async () => {
+    const ok = isSolved();
+    const m = document.getElementById("msg");
+    m.textContent = ok ? "Perfect 😮‍💨💗" : "Not yet… keep going 😌";
+    if (!ok) return;
+
+    const res = await fetch("/api/complete", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({level: {{ level }}})
+    });
+    const data = await res.json();
+    if (data.ok) window.location.href = data.next;
+  };
+
+  draw();
+</script>
+{% endblock %}

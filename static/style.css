@@ -1,0 +1,130 @@
+:root{
+  --bg1:#ffd1e8; --bg2:#d9c7ff; --card:#ffffffcc; --text:#2a113a;
+  --accent:#ff4da6; --accent2:#7c4dff;
+}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;}
+body{
+  margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+  background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+  color:var(--text);
+}
+.wrap{width:min(900px, 92vw); padding:18px;}
+.card{
+  background:var(--card); backdrop-filter: blur(10px);
+  border:1px solid #ffffff70; border-radius:22px; padding:18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.12);
+}
+.hdr{display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;}
+.left{display:flex; align-items:center; gap:10px;}
+.right{display:flex; gap:10px; align-items:center; flex-wrap:wrap;}
+.small{font-size:12px; opacity:.75}
+.h1{font-size:18px; font-weight:800}
+.pill{padding:8px 12px; border-radius:999px; background:#fff; border:1px solid #00000010;}
+.pill.subtle{opacity:.85}
+.progress{width:260px; height:10px; background:#ffffff80; border-radius:999px; overflow:hidden; border:1px solid #00000010;}
+.bar{height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2));}
+main{margin-top:14px;}
+h2{margin:8px 0 10px;}
+.msg{margin-top:12px; padding:12px 14px; border-radius:14px; background:#fff; border:1px dashed #00000020;}
+.msg.big{font-size:22px; text-align:center;}
+.row{display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:12px;}
+.btn, button{
+  border:0; padding:12px 14px; border-radius:14px; cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  color:white; font-weight:800; text-decoration:none; display:inline-block;
+  box-shadow:0 10px 25px rgba(0,0,0,.12);
+}
+button.secondary, .secondary{
+  background:#fff !important; color:var(--text) !important;
+  border:1px solid #00000012 !important; box-shadow:none !important;
+  font-weight:700;
+}
+.grid3{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:10px;}
+.grid4{display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; margin-top:10px;}
+.tile{
+  user-select:none; background:#fff; border:1px solid #00000012; border-radius:16px;
+  padding:18px 12px; text-align:center; font-size:22px;
+}
+.tile.sel{outline:3px solid var(--accent); transform: translateY(-2px);}
+.choices{display:flex; gap:10px; flex-wrap:wrap;}
+.choice{flex:1 1 220px;}
+.ftr{margin-top:14px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center;}
+
+.mcard{
+  height:72px; display:flex; align-items:center; justify-content:center;
+  background:#fff; border:1px solid #00000012; border-radius:16px;
+  font-size:26px; user-select:none;
+}
+.mcard.down{color:transparent;}
+
+.track{
+  height:14px; background:#ffffffa0; border:1px solid #00000012;
+  border-radius:999px; position:relative; overflow:hidden; padding:12px;
+}
+.dot{
+  position:absolute; top:6px; width:22px; height:22px; border-radius:999px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+
+.photoPuzzle{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:10px;
+  width:min(420px, 90vw);
+  aspect-ratio: 1 / 1; /* keeps it square */
+  margin-top:12px;
+}
+
+.photoTile{
+  border:1px solid #00000012;
+  border-radius:16px;
+  background-color:#fff;
+  cursor:pointer;
+  padding:0;
+  width:100%;
+  height:100%;
+  box-shadow:none;
+}
+
+.photoTile.sel{
+  outline:3px solid var(--accent);
+  transform: translateY(-2px);
+}
+
+.imgGrid{
+  display:grid;
+  grid-template-columns:repeat(3, 1fr);
+  gap:10px;
+  margin-top:12px;
+}
+
+.imgTile{
+  background:#fff;
+  border:1px solid #00000012;
+  border-radius:18px;
+  padding:10px;
+  cursor:pointer;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.imgTile img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.imgLabel{
+  font-weight:700;
+  text-align:center;
+}
+
+.imgTile.sel{
+  outline:3px solid var(--accent);
+  transform: translateY(-2px);
+}
+
+
+.runaway{position:relative;}

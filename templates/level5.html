@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block h1 %}Level 5: Memory Match{% endblock %}
+
+{% block content %}
+<h2>Match all 4 pairs 🧠</h2>
+<div id="cards" class="grid4"></div>
+<div id="msg" class="msg"></div>
+
+<script>
+  const emojis = ["☕️","🎧","🌸","🐱"];
+  let cards = [...emojis, ...emojis].sort(() => Math.random()-0.5).map((e,i)=>({id:i,e,open:false,done:false}));
+  let opened = [];
+
+  const wrap = document.getElementById("cards");
+
+  function draw(){
+    wrap.innerHTML = "";
+    cards.forEach(c => {
+      const d = document.createElement("button");
+      d.className = "mcard " + ((!c.open && !c.done) ? "down" : "");
+      d.textContent = c.e;
+      d.onclick = async () => {
+        if (c.done || c.open) return;
+        c.open = true;
+        opened.push(c);
+
+        if (opened.length === 2){
+          const [a,b] = opened;
+          if (a.e === b.e){
+            a.done = b.done = true;
+            opened = [];
+            if (cards.every(x => x.done)){
+              document.getElementById("msg").textContent = "Perfect memory 😌💗";
+              const res = await fetch("/api/complete", {
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body: JSON.stringify({level: {{ level }}})
+              });
+              const data = await res.json();
+              if (data.ok) window.location.href = data.next;
+            }
+          } else {
+            setTimeout(() => {
+              a.open = b.open = false;
+              opened = [];
+              draw();
+            }, 600);
+          }
+        }
+        draw();
+      };
+      wrap.appendChild(d);
+    });
+  }
+
+  draw();
+</script>
+{% endblock %}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}7 Trials of Love{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header class="hdr">
+        <div class="left">
+          <div class="pill">💗</div>
+          <div>
+            <div class="small">7 Trials of Love</div>
+            <div class="h1">{% block h1 %}{% endblock %}</div>
+          </div>
+        </div>
+
+        <div class="right">
+          <div class="pill">Level {{ level }}/{{ max_level }}</div>
+          <div class="progress" aria-label="progress">
+            <div class="bar" style="width: {{ (level/max_level)*100 if max_level else 0 }}%;"></div>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="ftr">
+        <form method="post" action="{{ url_for('reset') }}">
+          <button class="secondary" type="submit">Restart</button>
+        </form>
+        <div class="pill subtle">psst… you look cute today (I am tryna see your boobs) 😌</div>
+      </footer>
+    </div>
+  </div>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

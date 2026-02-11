@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Start{% endblock %}
+{% block h1 %}Welcome{% endblock %}
+
+{% block content %}
+  <h2>Hey Pookie :3 💗</h2>
+  <p>You have to beat <b>7 mini games</b> to unlock a very important question…</p>
+  <div class="msg">
+    Tip: If you fail, you can retry. If you win, you get Beaten 😌
+  </div>
+  <a class="btn" href="{{ url_for('level', n=1) }}">Start the quest ✨</a>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block h1 %}Level 7: Timing Tap{% endblock %}
+
+{% block content %}
+<h2>Tap the heart near the center 💘</h2>
+
+<div class="track">
+  <div id="dot" class="dot"></div>
+</div>
+
+<div class="row">
+  <button id="tap">TAP!</button>
+  <div id="msg" class="msg"></div>
+</div>
+
+<script>
+  let pos = 0, dir = 1, raf = null;
+  const dot = document.getElementById("dot");
+
+  function tick(){
+    pos += dir * 1.2;
+    if (pos >= 100) { pos = 100; dir = -1; }
+    if (pos <= 0) { pos = 0; dir = 1; }
+    dot.style.left = `calc(${pos}% - 11px)`;
+    raf = requestAnimationFrame(tick);
+  }
+  tick();
+
+  document.getElementById("tap").onclick = async () => {
+    cancelAnimationFrame(raf);
+    const dist = Math.abs(pos - 50);
+    const ok = dist <= 8;
+    const m = document.getElementById("msg");
+    m.textContent = ok ? "NAILED IT 💗" : "So close! Try again 😭";
+
+    if (!ok){
+      setTimeout(() => { raf = requestAnimationFrame(tick); }, 800);
+      return;
+    }
+
+    const res = await fetch("/api/complete", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({level: {{ level }}})
+    });
+    const data = await res.json();
+    if (data.ok) window.location.href = data.next;
+  };
+</script>
+{% endblock %}

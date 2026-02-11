@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block h1 %}Level 3: Unscramble{% endblock %}
+
+{% block content %}
+<h2>Unscramble this (hint: What are you to me)</h2>
+
+<div class="msg big" id="scrambled"></div>
+
+<input id="ans" placeholder="Type the word…" />
+<div class="row">
+  <button id="submit">Submit</button>
+  <div id="msg" class="msg"></div>
+</div>
+
+<script>
+  const answer = "{{ scramble_answer }}".toUpperCase();
+  const scrambled = answer.split("").sort(() => Math.random() - 0.5).join("");
+  document.getElementById("scrambled").textContent = scrambled;
+
+  document.getElementById("submit").onclick = async () => {
+    const v = document.getElementById("ans").value.trim().toUpperCase();
+    const ok = v === answer;
+    const m = document.getElementById("msg");
+    m.textContent = ok ? "Correct 😌💗" : "Close… try again!";
+    if (!ok) return;
+
+    const res = await fetch("/api/complete", {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({level: {{ level }}})
+    });
+    const data = await res.json();
+    if (data.ok) window.location.href = data.next;
+  };
+</script>
+{% endblock %}
